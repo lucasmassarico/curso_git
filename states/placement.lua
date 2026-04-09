@@ -37,21 +37,7 @@ function placement.handle_confirm(game)
 end
 
 function placement.handle_reroll(game)
-  local temp_board = board.create()
-
-  local temp_ok, temp_err = ship_placement.auto_place(temp_board, {
-    max_board_attempts = 20,
-    debug_enabled = config.DEBUG_SHIP_PLACEMENT,
-    debug_prefix = "PLAYER"
-  })
-
-  if not temp_ok then
-    return false, temp_err
-  end
-
-  game.player_board = temp_board
-
-  return true
+  return game.randomize_player_board()
 end
 
 function placement.handle_move_ship(game)

@@ -172,14 +172,21 @@ function board:list_ship_positions()
   end
 
   table.sort(positions, function(a, b)
-    if a.row == b.row then
-      return a.column < b.column
+    if a.row ~= b.row then
+      return a.row < b.row
     end
 
-    return a.row < b.row
+    return a.column < b.column
   end)
 
   return positions
+end
+
+function board:reset()
+  self.ships_positions = {}
+  self.attacked_positions = {}
+  self.ships_alive = 0
+  self.placed_ships_count = 0
 end
 
 return board

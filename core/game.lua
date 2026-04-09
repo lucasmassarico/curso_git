@@ -59,11 +59,7 @@ function game.start_new_match()
     return false, npc_err
   end
 
-  local player_ok, player_err = ship_placement.auto_place(game.player_board, {
-    max_board_attempts = 20,
-    debug_enabled = config.DEBUG_SHIP_PLACEMENT,
-    debug_prefix = "PLAYER"
-  })
+  local player_ok, player_err = game.randomize_player_board()
 
   if not player_ok then
     return false, player_err
@@ -73,6 +69,23 @@ function game.start_new_match()
   game.current_turn = nil
   game.current_state = GAME_STATES.SHIP_PLACEMENT
 
+  return true
+end
+
+function game.randomize_player_board()
+  local new_board = board.create()
+
+  local ok, err = ship_placement.auto_place(new_board, {
+    max_board_attempts = 20,
+    debug_enabled = config.DEBUG_SHIP_PLACEMENT,
+    debug_prefix = "PLAYER"
+  })
+
+  if not ok then
+    return false, err
+  end
+
+  game.player_board = new_board
   return true
 end
 

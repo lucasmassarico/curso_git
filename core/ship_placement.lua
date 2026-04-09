@@ -4,13 +4,6 @@ local function make_key(row, column)
   return row .. "," .. column
 end
 
-local function reset_board(board_instance)
-  board_instance.ships_positions = {}
-  board_instance.attacked_positions = {}
-  board_instance.ships_alive = 0
-  board_instance.placed_ships_count = 0
-end
-
 function ship_placement.auto_place(board_instance, options)
   options = options or {}
 
@@ -19,7 +12,7 @@ function ship_placement.auto_place(board_instance, options)
   local debug_prefix = options.debug_prefix or "AUTO_PLACEMENT"
 
   for attempt = 1, max_board_attempts do
-    reset_board(board_instance)
+    board_instance:reset()
 
     local tried_positions = {}
     local tried_count = 0
@@ -42,7 +35,7 @@ function ship_placement.auto_place(board_instance, options)
       end
     end
 
-    if board_instance.placed_ships_count == board_instance.max_ships then
+    if board_instance.placed_ships_count >= board_instance.max_ships then
       return true
     end
   end
