@@ -129,7 +129,7 @@ function board:all_ships_destroyed()
   if self.placed_ships_count == 0 then
     return false
   end
-  
+
   return self.ships_alive == 0
 end
 
